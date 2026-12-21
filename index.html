@@ -245,7 +245,7 @@ async function login(){
     var raw=await dec(uk,b64(e.w));
     DK=raw;var dk=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
     D=JSON.parse(new TextDecoder().decode(await dec(dk,b64(VAULT.d))));
-    cur='new';$('lo').hidden=false;$('ub').hidden=!UPD;$('cb').hidden=!UPD;$('login').hidden=true;$('app').hidden=false;head();intro();$('q').focus();
+    cur='new';$('lo').hidden=false;$('ub').hidden=!UPD;$('cb').hidden=!UPD||u!=='abdul samad';$('login').hidden=true;$('app').hidden=false;head();intro();$('q').focus();
   }catch(x){$('perr').textContent='Username ya password ghalat hai.'}
   $('lb').disabled=false;$('lb').textContent='Log in';
 }
