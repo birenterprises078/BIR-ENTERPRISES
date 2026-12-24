@@ -185,6 +185,28 @@ html:root[data-theme="dark"]{--bg:#0b1120;--card:#152036;--ink:#f8fafc;--mut:#b6
 header,body::before{background:#0a1f4d!important}header{border-bottom:4px solid #2f6bff!important}header .bn,header .sub{color:#fff!important}
 header button,header .ghost{background:transparent!important;color:#fff!important;border:1px solid #6f8fd6!important}header .seg [aria-pressed="true"],header .seg .on{background:#2f6bff!important}
 .tile{border-top:3px solid var(--ac)!important}
+
+#fpn,#fb,#tiles .tile[data-i="3"],#tiles .tile[data-i="4"],#tiles .tile[data-i="5"]{display:none!important}
+header .hr #cb{position:static;transform:none;writing-mode:horizontal-tb;border-radius:99px;padding:10px 18px;font-size:14px}
+#qm{display:flex;flex-direction:column;gap:10px}#qm small{color:var(--mut);font-weight:600}#qm .seg button{flex:1}#qm>button{width:100%;min-height:44px}
+#qm #lo{background:transparent!important;color:#dc2626!important;border:1px solid #dc2626!important;box-shadow:none!important}
+body:not(.admin) #cm .dr>:not(.dh):not(#qm){display:none}
+
+html:root,html:root[data-theme="light"]{--bg:#f4f7f5!important;--card:#fff!important;--ink:#14261d!important;--mut:#536a5e!important;--line:#d5e2da!important;--ac:#0b6b3a!important;--btn:#0b6b3a!important;--btnink:#fff!important;--glow:#e3f1e9!important}
+html:root[data-theme="dark"]{--bg:#08130e!important;--card:#10201a!important;--ink:#eef6f1!important;--mut:#a5bdb0!important;--line:#24402f!important;--ac:#4fd18b!important;--btn:#138a4d!important;--btnink:#fff!important;--glow:#0f2b1d!important}
+html body{background:var(--bg)!important}
+html header,html body::before{background:#07532c!important}html header{border-bottom:4px solid #d4a72c!important}
+html:root .tiles .tile{background:var(--card)!important;border:1px solid var(--line)!important;border-top:4px solid var(--btn)!important;border-radius:12px!important}
+html:root .tiles .tile span{color:var(--mut)!important}html:root .tiles .tile b{color:var(--ac)!important}
+html body:has(#login:not([hidden])) header{background:var(--card)!important;border-bottom:4px solid #d4a72c!important}
+html body:has(#login:not([hidden])) header button{color:var(--ink)!important;border-color:var(--line)!important}
+html body:has(#login:not([hidden])) header [aria-pressed="true"]{background:var(--btn)!important;color:#fff!important}
+html #login{background:var(--card)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-top:6px solid var(--btn)!important;border-radius:14px!important;box-shadow:0 18px 40px -24px rgba(0,60,30,.45)!important}
+html #login h2,html #login .wl,html #login .wl *,html #login .fp{color:var(--ink)!important}
+html #login .lg{color:var(--ac)!important}
+html #login .fld{background:var(--bg)!important;border:1px solid var(--line)!important;border-radius:8px!important}html #login input{color:var(--ink)!important;border:0!important;background:transparent!important;box-shadow:none!important}
+html body:has(#login:not([hidden])) .hin>div:first-child{display:none!important}
+html #lb,html #sb{background:var(--btn)!important;color:#fff!important;border-radius:8px!important}
 </style>
 </head>
 <body>
@@ -441,6 +463,14 @@ $('cs').onclick=function(){pubAll(VAULT,{brand:$('c_brand').value.trim()||CFG0.b
 $('cua').onclick=async function(){var u=$('c_u').value.trim().toLowerCase(),p=$('c_p').value;if(!u||p.length<8){$('cinf').textContent='Enter a username and a password of at least 8 characters.';return}try{var v=JSON.parse(JSON.stringify(VAULT));v.users[u]=await wrap(p);await pubAll(v,CFG0,0,$('cinf'))}catch(x){$('cinf').textContent='Failed: '+x.message}};
 $('cu').onclick=function(e){var b=e.target.closest('button');if(!b)return;var u=b.getAttribute('data-u'),v=JSON.parse(JSON.stringify(VAULT));if(Object.keys(v.users).length<2){$('cinf').textContent='The last user cannot be removed.';return}if(!confirm(u+': remove this user?'))return;delete v.users[u];pubAll(v,CFG0,0,$('cinf'))};
 (async function(){if(typeof claude==='undefined'){UPD=1;return}try{var u=await claude.use('user'),a=await claude.use('artifact');if(u&&a&&await u.canEdit())UPD=1}catch(e){}})();
+
+;(function(){var h=document.querySelector('header .hr'),d=document.querySelector('#cm .dr'),app=$('app'),cb=$('cb'),cm=$('cm'),seg=h.querySelector('.seg'),q=document.createElement('div');
+q.id='qm';q.innerHTML='<small>Theme</small>';d.insertBefore(q,d.children[1]);d.querySelector('.dh b').textContent='Menu';
+function place(){if(app.hidden)return;q.appendChild(seg);['ub','pw','lo'].forEach(function(i){q.appendChild($(i))});h.appendChild(cb);cb.hidden=false}
+new MutationObserver(place).observe(app,{attributes:true,attributeFilter:['hidden']});
+q.addEventListener('click',function(e){if(e.target.closest('#ub,#pw'))cm.hidden=true});
+cm.addEventListener('click',function(e){if(e.target===cm)cm.hidden=true});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')cm.hidden=true});place()})();
 </script>
 </body>
 </html>
